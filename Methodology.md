@@ -39,7 +39,7 @@ not been incorporated into the model yet. To avoid confusion, EFI is called
 > expected percent of points taken against average opponent on neutral field,
 > higher is better (0-100)
 
-$$\text{EFI} = 3 * P(\text{Skellam}(\text{OFF}, \text{DEF}) \geq 1) + P(\text{Skellam}(\text{OFF}, \text{DEF}) = 0)$$
+EFI = 3 \* P(Skellam(OFF, DEF) ≥ 1) + P(Skellam(OFF, DEF) = 0)
 
 ### Data
 
@@ -123,10 +123,8 @@ A club&rsquo;s match performance is dependent on two metrics: adjusted goals
 > average of adjusted goals and expected goals
 
 - For club A in a match between clubs A and B:
-  - composite offensive score:
-    $\text{Comp}_\text{A\_OFF} = \cfrac{\text{aG}_\text{A} + \text{xG}_\text{A}}{2}$
-  - composite defensive score:
-    $\text{Comp}_\text{A\_DEF} = \cfrac{\text{aG}_\text{B} + \text{xG}_\text{B}}{2}$
+  - composite offensive score: Comp_A_OFF = (aG_A + xG_A) / 2
+  - composite defensive score: Comp_A_DEF = (aG_B + xG_B) / 2
 
 ### Updating Ratings
 
@@ -146,22 +144,20 @@ matches do not contribute to the team’s current OFF and DEF ratings.
 
 #### Match performance
 
-$$
-\text{MP}_\text{A\_OFF} = \cfrac{\text{Comp}_\text{A\_OFF} - \text{DEF}_\text{B}}{\text{DEF}_\text{B} * 0.424 + 0.548} * (\text{AB} * 0.424 + 0.548) + \text{AB} \pm \text{HA}
-$$
+MP_A_OFF = (Comp_A_OFF - DEF_B) / (DEF_B \* 0.424 + 0.548) \* (AVG_BASE \*
+0.424 + 0.548) + AVG_BASE +/- HA
 
 - Analogous for defense
-- $\text{AB}$ is the league avg goals scored per team per match based on
-  historical data
-- $\text{HA}$ is the league avg home advantage based on historical data;
-  positive if home and computing $\text{MP}_\text{DEF}$ or away and computing
-  $\text{MP}_\text{OFF}$; negative otherwise
+- AVG_BASE is the league avg goals scored per team per match based on historical
+  data
+- HA is the league avg home advantage based on historical data; positive if home
+  and computing MP_DEF or away and computing MP_OFF; negative otherwise
 
 #### OFF and DEF ratings
 
-$$\text{OFF} = \sum\limits_{i=1}^{25} (\text{MP}_{\text{OFF\_}i} * \text{rf}_i) \div \sum\limits_{i=1}^{25}(\text{rf}_i)$$
+OFF = sum(MP_OFF_i \* rf_i) / sum(rf_i)&nbsp;&nbsp;&nbsp;&nbsp;over i = 1 to 25
 
-$$\text{DEF} = \sum\limits_{i=1}^{25} (\text{MP}_{\text{DEF\_}i} * \text{rf}_i) \div \sum\limits_{i=1}^{25}(\text{rf}_i)$$
+DEF = sum(MP_DEF_i \* rf_i) / sum(rf_i)&nbsp;&nbsp;&nbsp;&nbsp;over i = 1 to 25
 
 ### Season Projections
 
